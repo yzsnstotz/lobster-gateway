@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobster Gateway - Jimeng Video Generation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lobster Gateway</h1>
+      <p>Jimeng Video Generation Service</p>
+    </header>
+
+    <main>
+      <section class="submit-section">
+        <h2>Submit New Task</h2>
+        <form id="submitForm">
+          <div class="form-group">
+            <label for="prompt">Prompt:</label>
+            <textarea id="prompt" name="prompt" rows="3" required placeholder="Enter your prompt here..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="frames">Frames:</label>
+              <select id="frames" name="frames" required>
+                <option value="121">121</option>
+                <option value="241">241</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="seed">Seed:</label>
+              <input type="number" id="seed" name="seed" value="-1" placeholder="-1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="firstFrame">First Frame (required):</label>
+            <input type="file" id="firstFrame" name="firstFrame" accept="image/*" required>
+          </div>
+
+          <div class="form-group">
+            <label for="lastFrame">Last Frame (optional, will reuse first frame if empty):</label>
+            <input type="file" id="lastFrame" name="lastFrame" accept="image/*">
+          </div>
+
+          <button type="submit" id="submitBtn">Submit</button>
+        </form>
+
+        <div id="submitResult" class="result-message"></div>
+      </section>
+
+      <section class="jobs-section">
+        <div class="jobs-section-header">
+          <div class="jobs-tabs">
+            <button type="button" id="tabRecent" class="tab-btn active">Recent Jobs</button>
+            <button type="button" id="tabCompleted" class="tab-btn">Completed Jobs</button>
+            <button type="button" id="tabArchive" class="tab-btn">Archive</button>
+          </div>
+          <div class="jobs-actions">
+            <button type="button" id="refreshStatusBtn" class="btn-refresh-status">Refresh all statuses</button>
+            <button id="refreshBtn" class="refresh-btn">Refresh</button>
+          </div>
+        </div>
+        <div id="jobsList" class="jobs-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

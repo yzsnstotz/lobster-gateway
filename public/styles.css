@@ -1,0 +1,567 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #666;
+  font-size: 14px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="file"] {
+  padding: 5px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.jobs-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.jobs-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  background: #e9ecef;
+  color: #495057;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab-btn:hover {
+  background: #dee2e6;
+}
+
+.tab-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.jobs-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-refresh-status {
+  padding: 8px 14px;
+  font-size: 13px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-refresh-status:hover:not(:disabled) {
+  background: #138496;
+}
+
+.btn-refresh-status:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.refresh-btn {
+  background: #28a745;
+}
+
+.refresh-btn:hover {
+  background: #218838;
+}
+
+.btn-download-video {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-download-video:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.btn-download-video:disabled {
+  opacity: 0.8;
+}
+
+.btn-download-video[data-has-local="1"] {
+  background: #6c757d;
+  cursor: default;
+}
+
+.result-message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.result-message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.result-message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.job-card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  background: white;
+}
+
+.job-card.queued {
+  border-left: 4px solid #ffc107;
+}
+
+.job-card.running {
+  border-left: 4px solid #007bff;
+}
+
+.job-card.done {
+  border-left: 4px solid #28a745;
+}
+
+.job-card.failed {
+  border-left: 4px solid #dc3545;
+}
+
+.job-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.job-id {
+  font-family: monospace;
+  font-size: 12px;
+  color: #666;
+}
+
+.job-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.status-queued {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-running {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.status-done {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-failed {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.job-time {
+  font-size: 12px;
+  color: #999;
+  margin-left: auto;
+}
+
+.btn-check {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-check:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+.btn-check:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.btn-delete {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.btn-delete:disabled {
+  opacity: 0.7;
+}
+
+.btn-archive {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-archive:hover:not(:disabled) {
+  background: #138496;
+}
+
+.btn-unarchive {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-unarchive:hover:not(:disabled) {
+  background: #218838;
+}
+
+.btn-remove-from-recent {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-remove-from-recent:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+.job-notes-field {
+  margin-top: 10px;
+}
+
+.job-notes-field strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.job-notes-input {
+  width: 100%;
+  max-width: 560px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.btn-save-notes {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-save-notes:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+.job-task-id {
+  margin-right: 12px;
+}
+
+.job-meta {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.job-meta .job-submitted,
+.job-meta .job-poll-attempts {
+  margin-right: 8px;
+}
+
+.job-details {
+  font-size: 14px;
+}
+
+.job-field {
+  margin-bottom: 8px;
+}
+
+.job-field strong {
+  color: #555;
+}
+
+.job-field a {
+  color: #007bff;
+  word-break: break-all;
+}
+
+.error-field {
+  color: #dc3545;
+}
+
+/* Success result: video section */
+.job-video-section {
+  margin-top: 12px;
+  padding: 12px;
+  background: #e8f5e9;
+  border-radius: 6px;
+  border: 1px solid #c8e6c9;
+}
+
+.job-video-section strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+.video-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-view-video {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #2e7d32;
+  color: white !important;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.btn-view-video:hover {
+  background: #1b5e20;
+}
+
+.btn-copy-link {
+  padding: 8px 14px;
+  background: #fff;
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-copy-link:hover {
+  background: #e8f5e9;
+}
+
+.video-preview {
+  margin-top: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  max-width: 560px;
+}
+
+.result-video {
+  width: 100%;
+  display: block;
+  max-height: 360px;
+}
+
+.job-logs {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.job-logs details {
+  cursor: pointer;
+}
+
+.job-logs summary {
+  color: #666;
+  padding: 5px;
+}
+
+.job-logs ul {
+  list-style: none;
+  margin-top: 5px;
+  padding-left: 0;
+}
+
+.job-logs li {
+  padding: 3px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.log-time {
+  color: #999;
+  margin-right: 10px;
+}
+
+.log-message {
+  color: #333;
+}
+
+.loading,
+.no-jobs {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+}
+
+.error {
+  color: #dc3545;
+  padding: 10px;
+  background: #f8d7da;
+  border-radius: 4px;
+}
